@@ -1,20 +1,40 @@
-import unicodedata
-
-def remove_accentuation(word):
-    decompost = unicodedata.normalize("NFD", word)
-    return "".join(c for c in decompost if not unicodedata.combining(c))
+from src.decryption import decrypt_text
+from src.encryption import encrypt_text
+from src.menu import show_menu
 
 
-def cripto(word):
-    word_encrypted = ""
-    for character in remove_accentuation(word):
-        letter = ord(character)
-        if 97 <= letter <= 122:
-            letter = ((letter - 97 + 7) % 26) + 97
-        elif 65 <= letter <= 90:
-            letter = ((letter - 65 + 7) % 26) + 65
-        word_encrypted += chr(letter)
-    return word_encrypted
+def read_key():
+    while True:
+        try:
+            key = int(input("Digite a chave (1 a 25): "))
+        except ValueError:
+            print("A chave precisa ser um número inteiro.")
+            continue
 
-word = input("Digite uma palavra: ")
-print(cripto(word))
+        if 1 <= key <= 25:
+            return key
+        print("A chave precisa estar entre 1 e 25.")
+
+
+def main():
+    while True:
+        show_menu()
+
+        match input(">> ").strip():
+            case "1":
+                message = input("Digite a mensagem: ")
+                print(encrypt_text(message, read_key()))
+            case "2":
+                message = input("Digite a mensagem criptografada: ")
+                print(decrypt_text(message, read_key()))
+            case "3":
+                print("Saindo...")
+                break
+            case _:
+                print("Opção inválida.")
+
+        input("\nPressione Enter para continuar...")
+
+
+if __name__ == "__main__":
+    main()
