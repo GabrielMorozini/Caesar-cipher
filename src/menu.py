@@ -15,10 +15,17 @@ LOGO = r"""
 """
 
 MENU = """
+<<<<<<< HEAD
 |======| Select an option |=======|
 |   1 - Encrypt the message       |
 |   2 - Decrypt the message       |
 |   3 - Exit                      |
+=======
+|======|Selecione uma opção|======|
+|   1 - Encrypt the message       |
+|   2 - Decrypt the message       |
+|   3 - Sair                      |
+>>>>>>> 56d70909c0495cef4428482782d4b1ae76b4d692
 |=================================|
 """
 
